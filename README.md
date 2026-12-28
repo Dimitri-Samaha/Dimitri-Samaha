@@ -6,14 +6,17 @@ Python is my main language (NumPy, pandas, SciPy, Matplotlib), and I also build 
 
 ## Research
 
-**[Volatility forecasting](https://github.com/Dimitri-Samaha/volatility-forecasting)** (private repository, code and notebooks available on request)
-Walk forward forecasting of daily volatility on 9 US assets over 20 years: historical volatility, EWMA, GARCH(1,1) and HAR against ridge regression and gradient boosting, scored with QLIKE and MSE and compared with Diebold Mariano tests. Variance is never observed, so I compare range based and overnight gap based targets with the squared return. Findings so far: EWMA is a hard baseline to beat, HAR is the best model at a 1 day horizon (about 7% lower QLIKE, significant for 7 assets out of 9), and every model fails in 2008 because it is estimated on three calm years. Unit tests include hand computed cases and look ahead leakage checks.
+**[Volatility forecasting](https://github.com/Dimitri-Samaha/volatility-forecasting)**
+Walk forward forecasting of daily volatility on 9 US assets over 20 years: historical volatility, EWMA, GARCH(1,1) and HAR against ridge regression and gradient boosting, scored with QLIKE and MSE and compared with Diebold Mariano tests. Variance is never observed, so I compare range based and overnight gap based targets with the squared return. Findings: EWMA is a hard baseline to beat, HAR is the best classical model at a 1 day horizon (about 7% lower QLIKE, significant for 7 assets out of 9), and gradient boosting adds another 7% at 1 and 5 days. Two linear controls then show that the trees are not the main source of that gain, and at 22 days no improvement over HAR is demonstrated. Every step is documented, with unit tests that include hand computed cases and look ahead leakage checks.
 
 **[Fair rounding methods](https://github.com/Dimitri-Samaha/Fair-rounding-methods)**
 How do you split n indivisible units among I recipients so each gets its exact share in expectation, the total is exactly n, and the randomness is minimal? I prove a sharp lower bound on the variance of any integer valued allocation, then derive and simulate multinomial, residual and stratified rounding. Systematic (stratified) rounding reaches the bound, while multinomial rounding injects about 30,000 times more variance at n = 100,000. The same problem is resampling in particle filters, lot constrained rebalancing and pro rata order allocation. Notebooks in French and English with fully executed outputs.
 
 **[Le Régulateur, voice agent for stock shortages](https://github.com/Dimitri-Samaha/Hackathon_Stockline)**
 Built with a team in 24 hours at the Stockline voice AI hackathon. The language model holds the conversation while deterministic code computes every allocation, so each decision is explainable and validated. A demand forecast backtested over 3 years flags 74% of shortage days at supplier order time, median voice latency dropped from 6.7 s to 1.42 s, and all 10 scripted call scenarios pass end to end.
+
+**[AI Skills Lib](https://github.com/Dimitri-Samaha/Agent_Skill_Lib)**
+I built a library of 1,275 ready made instruction sets for AI assistants, then tested it in small blind comparisons against the plain assistant. The results did not support the idea, so I stopped and published the code together with the full evaluation report and what I learned.
 
 **muniQuant Championship 2026/27 qualifier** (team repository, private)
 Live trading bots on a synthetic aluminium market, scored by Sharpe ratio: news event studies, calendar effects, split half validation and a rules engine that guarantees the minimum trade count. One of our bots reached a live Sharpe of 4.18 on a scored qualifier challenge.
