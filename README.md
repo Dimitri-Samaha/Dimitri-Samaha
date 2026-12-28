@@ -1,43 +1,38 @@
-# Hi, I'm Dimitri
+# Hi, I'm Dimitri Samaha
 
-Most of the repositories on this profile are programming projects I wrote in high school, all from 2023 and before. I'm keeping them public as an archive of how I learned to code, so please read them in that spirit rather than as current work.
+I'm interested in quantitative finance and applied probability: forecasting, Monte Carlo methods and systematic trading. I like questions where the honest answer comes from careful out of sample testing, a proof, or a clean simulation, and I write the code to check my own claims.
 
-This account is not the one these projects were originally published under; I lost access to my old account, so everything has been moved here.
+Python is my main language (NumPy, pandas, SciPy, Matplotlib), and I also build full applications with Django, Flask, FastAPI and pygame.
 
-The collection is a mix of personal projects I built for fun, academic work done for school, and a few things I never finished. Some repositories blend more than one of those at once.
+## Research
 
-## Internship
-During terminale (the final year of French high school), I interned at Siren Analytics. There I developed and optimized Angular components for FENIX, a project delivered for a Lebanese public administration, which improved the application's performance and user experience. I also researched reusable components meant to be shared across multiple internal projects.
+**[Volatility forecasting](https://github.com/Dimitri-Samaha/volatility-forecasting)** (private repository, code and notebooks available on request)
+Walk forward forecasting of daily volatility on 9 US assets over 20 years: historical volatility, EWMA, GARCH(1,1) and HAR against ridge regression and gradient boosting, scored with QLIKE and MSE and compared with Diebold Mariano tests. Variance is never observed, so I compare range based and overnight gap based targets with the squared return. Findings so far: EWMA is a hard baseline to beat, HAR is the best model at a 1 day horizon (about 7% lower QLIKE, significant for 7 assets out of 9), and every model fails in 2008 because it is estimated on three calm years. Unit tests include hand computed cases and look ahead leakage checks.
 
-A recommendation letter from this internship is available if needed; feel free to reach out.
+**[Fair rounding methods](https://github.com/Dimitri-Samaha/Fair-rounding-methods)**
+How do you split n indivisible units among I recipients so each gets its exact share in expectation, the total is exactly n, and the randomness is minimal? I prove a sharp lower bound on the variance of any integer valued allocation, then derive and simulate multinomial, residual and stratified rounding. Systematic (stratified) rounding reaches the bound, while multinomial rounding injects about 30,000 times more variance at n = 100,000. The same problem is resampling in particle filters, lot constrained rebalancing and pro rata order allocation. Notebooks in French and English with fully executed outputs.
 
-## Personal projects
-These were built on my own time, out of curiosity rather than an assignment.
-- `pygame-chess`: a chess game with an AI opponent powered by Stockfish.
-- `pygame-snake`: a classic Snake game.
-- `pygame-ping-pong`: a Pong clone with a menu and an AI opponent.
-- `pygame-real-physics`: a small orbital gravity sandbox.
-- `pygame-obstacle-dodger`: a simple arcade dodging game.
-- `console-game-hub`: a terminal launcher bundling several small games.
-- `face-position-game`: a webcam game that tracks your face position with OpenCV.
-- `password-manager`: a simple local password vault, built as a learning exercise.
-- `tachycardia-tracker`: a personal command line symptom diary.
-- `expense-tracker`, `note-taker`, `to-do-list`: small vanilla JavaScript, HTML, and CSS apps.
-- `goal-setter`: a Django app for tracking personal goals.
-- `django-website-01`: a Django site bundling a login system with a few small browser games.
-- `personal-site`: the backend of an old personal portfolio site.
+**[Le Régulateur, voice agent for stock shortages](https://github.com/Dimitri-Samaha/Hackathon_Stockline)**
+Built with a team in 24 hours at the Stockline voice AI hackathon. The language model holds the conversation while deterministic code computes every allocation, so each decision is explainable and validated. A demand forecast backtested over 3 years flags 74% of shortage days at supplier order time, median voice latency dropped from 6.7 s to 1.42 s, and all 10 scripted call scenarios pass end to end.
+
+**muniQuant Championship 2026/27 qualifier** (team repository, private)
+Live trading bots on a synthetic aluminium market, scored by Sharpe ratio: news event studies, calendar effects, split half validation and a rules engine that guarantees the minimum trade count. One of our bots reached a live Sharpe of 4.18 on a scored qualifier challenge.
 
 ## Academic work
-These came out of school, either lycée (French high school) or an introductory programming course.
-- `lycee-homework`: French high school math and programming homework.
-- `random-projects`: beginner exercises from an intro programming course.
-- `tkinter-widget-demos`: a set of demo scripts written while learning the Tkinter GUI toolkit.
-- `image-experiments`: small OpenCV experiments made while learning computer vision basics.
-- `python-misc-scripts`: a couple of standalone practice scripts.
 
-## Unfinished
-Some things never got past the prototype stage, and I'm leaving them as they are rather than pretending otherwise.
-- `pygame-watermelon-game`: a Suika style fruit merging game where the drop and collision detection work, but the actual merge logic was never completed.
-- `django-website-01`: its speed test feature has routes and templates in place, but the timing logic itself was never wired up.
+* [`goal-setter`](https://github.com/Dimitri-Samaha/goal-setter) and [`django-website-01`](https://github.com/Dimitri-Samaha/django-website-01): Django applications with authentication, MySQL and SQLite back ends, small games, and a typing and equation speed test.
+* [`personal-site`](https://github.com/Dimitri-Samaha/personal-site): Django backend of my portfolio site.
+* [`lycee-homework`](https://github.com/Dimitri-Samaha/lycee-homework) and [`random-projects`](https://github.com/Dimitri-Samaha/random-projects): coursework in recursion, numerical methods, simulation and data structures (including an LRU cache and a Monte Carlo estimate).
+* [`tkinter-widget-demos`](https://github.com/Dimitri-Samaha/tkinter-widget-demos), [`image-experiments`](https://github.com/Dimitri-Samaha/image-experiments), [`python-misc-scripts`](https://github.com/Dimitri-Samaha/python-misc-scripts): GUI and computer vision practice.
 
-If something here looks rough, it probably is; I was a student learning as I went, not shipping production software.
+## Personal projects, built for fun
+
+* [`chess-coach`](https://github.com/Dimitri-Samaha/chess-coach): a web app that analyses games with Stockfish, recognises openings from the ECO database and explains mistakes in plain language.
+* [`sheet-to-piano-video`](https://github.com/Dimitri-Samaha/sheet-to-piano-video): turns MIDI files or PDF sheet music into falling tiles piano tutorial videos with synchronised audio (optical music recognition, FluidSynth, ffmpeg).
+* [`pygame-chess`](https://github.com/Dimitri-Samaha/pygame-chess) with a Stockfish opponent, [`pygame-watermelon-game`](https://github.com/Dimitri-Samaha/pygame-watermelon-game) (a Suika style merge game with custom 2D physics), [`pygame-snake`](https://github.com/Dimitri-Samaha/pygame-snake), [`pygame-ping-pong`](https://github.com/Dimitri-Samaha/pygame-ping-pong), [`pygame-real-physics`](https://github.com/Dimitri-Samaha/pygame-real-physics) (orbital gravity sandbox), [`pygame-obstacle-dodger`](https://github.com/Dimitri-Samaha/pygame-obstacle-dodger).
+* [`console-game-hub`](https://github.com/Dimitri-Samaha/console-game-hub) and [`face-position-game`](https://github.com/Dimitri-Samaha/face-position-game): terminal games and a webcam game built on OpenCV.
+* [`password-manager`](https://github.com/Dimitri-Samaha/password-manager), [`tachycardia-tracker`](https://github.com/Dimitri-Samaha/tachycardia-tracker), [`expense-tracker`](https://github.com/Dimitri-Samaha/expense-tracker), [`note-taker`](https://github.com/Dimitri-Samaha/note-taker), [`to-do-list`](https://github.com/Dimitri-Samaha/to-do-list): small tools in Python and vanilla JavaScript.
+
+## Experience
+
+**Intern, Siren Analytics.** I developed and optimised Angular components for FENIX, a project delivered for a Lebanese public administration, which improved the application's performance and user experience, and researched reusable components shared across internal projects. A recommendation letter is available on request.
